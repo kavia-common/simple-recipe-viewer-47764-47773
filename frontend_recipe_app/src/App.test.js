@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders header title', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  const title = screen.getByText(/Ocean Recipes/i);
+  expect(title).toBeInTheDocument();
+});
+
+test('renders search input', () => {
+  render(<App />);
+  const input = screen.getByPlaceholderText(/Search recipes/i);
+  expect(input).toBeInTheDocument();
 });
